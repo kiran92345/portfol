@@ -1,0 +1,170 @@
+/* ==========================================================================
+   css/responsive.css — Mobile-First Breakpoints (320px -> 1536px)
+   ========================================================================== */
+
+@layer components {
+  @media (max-width: 479px) {
+    .brand-wordmark {
+      font-size: 1.25rem;
+    }
+    .nav-actions {
+      gap: 0.35rem;
+    }
+    .hero__cta .btn,
+    .hero__cta .specular-button {
+      width: 100%;
+    }
+    .hero-stats {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+      padding: var(--space-2);
+    }
+    .hero-stat + .hero-stat {
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: var(--space-2);
+    }
+    .compare-stage__label {
+      font-size: 0.62rem;
+      padding: 0.22rem 0.55rem;
+      top: 0.6rem;
+    }
+  }
+
+  @media (max-height: 540px) and (orientation: landscape) {
+    .hero {
+      min-height: auto;
+      padding-block: calc(var(--nav-height) + var(--space-3)) var(--space-5);
+    }
+    .hero-circle {
+      width: clamp(180px, 32vh, 260px);
+    }
+  }
+
+  /* Centered portrait-first stacked hero on mobile & portrait tablet */
+  @media (max-width: 899px) {
+    .hero__grid {
+      gap: var(--space-4);
+    }
+    .hero__visual {
+      order: -1;
+    }
+    .hero-circle {
+      width: clamp(190px, 48vw, 280px);
+    }
+    .hero__info {
+      justify-items: center;
+      text-align: center;
+    }
+    .hero__socials,
+    .hero__cta {
+      justify-content: center;
+    }
+    .hero-stats {
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .carousel-track { grid-auto-columns: calc((100% - var(--space-3)) / 2); }
+    .form-row { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 768px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-cta-desktop { display: inline-flex; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (min-width: 900px) {
+    .hero__grid {
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: var(--space-5);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .nav-links { display: inline-grid; }
+    .menu-toggle { display: none; }
+    .rubber-segment { --rs-pad: 12px; }
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .skills-grid { grid-template-columns: repeat(4, 1fr); }
+    .projects-grid { grid-template-columns: repeat(3, 1fr); }
+    .carousel-track { grid-auto-columns: calc((100% - (2 * var(--space-3))) / 3); }
+    .contact-panel {
+      grid-template-columns: 1fr 1.15fr;
+      align-items: start;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .icon-btn__kbd { display: inline; }
+    .rubber-segment { --rs-pad: 15px; }
+  }
+
+  @media (min-width: 1280px) {
+    :root { --container-max: 1240px; }
+  }
+
+  @media (min-width: 1536px) {
+    :root { --container-max: 1340px; }
+  }
+
+  @container (min-width: 360px) {
+    .service-card { padding: var(--space-5); }
+  }
+
+  @container (min-width: 380px) {
+    .project-card__body { padding: var(--space-4); }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn--primary:hover {
+      background: linear-gradient(135deg, #F06200 0%, #D44C00 100%);
+      box-shadow: 0 12px 30px rgba(253, 111, 0, 0.34);
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(253, 111, 0, 0.08);
+    }
+
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      border-color: rgba(253, 111, 0, 0.35);
+    }
+
+    .service-card:hover .service-card__icon {
+      transform: translateY(-2px) scale(1.05);
+      background: rgba(253, 111, 0, 0.16);
+    }
+
+    .project-card:hover .project-card__media img {
+      transform: scale(1.05);
+    }
+
+    .project-card:hover .project-card__overlay {
+      opacity: 1;
+    }
+
+    .tilt-card:hover .tilt-card__glare {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .spotlight-card::before,
+    .spotlight-card::after,
+    .tilt-card__glare,
+    .custom-cursor {
+      display: none !important;
+    }
+  }
+}

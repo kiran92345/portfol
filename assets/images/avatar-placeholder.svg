@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Monochrome editorial portrait silhouette placeholder">
+  <defs>
+    <radialGradient id="circleBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#262626" />
+      <stop offset="70%" stop-color="#1A1A1A" />
+      <stop offset="100%" stop-color="#141414" />
+    </radialGradient>
+    <linearGradient id="suitTone" x1="25%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#3A3A3A" />
+      <stop offset="45%" stop-color="#1E1E1E" />
+      <stop offset="100%" stop-color="#0D0D0D" />
+    </linearGradient>
+    <linearGradient id="skinTone" x1="20%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#D4D4D4" />
+      <stop offset="55%" stop-color="#8C8C8C" />
+      <stop offset="100%" stop-color="#3F3F3F" />
+    </linearGradient>
+    <linearGradient id="rimLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#FD6F00" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="avatarClip">
+      <circle cx="240" cy="240" r="236" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#avatarClip)">
+    <rect width="480" height="480" fill="url(#circleBg)" />
+    <circle cx="240" cy="240" r="218" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+
+    <!-- Editorial Monochrome Tailored Silhouette -->
+    <!-- Shoulders & Jacket -->
+    <path d="M92 480 C98 370 156 322 240 322 C324 322 382 370 388 480 Z" fill="url(#suitTone)" stroke="url(#rimLight)" stroke-width="1.5" />
+    <!-- Lapels & Shirt V -->
+    <path d="M204 324 L240 424 L276 324 Z" fill="#141414" />
+    <path d="M186 332 L228 430 L212 480 L172 480 Z" fill="#252525" opacity="0.7" />
+    <path d="M294 332 L252 430 L268 480 L308 480 Z" fill="#171717" opacity="0.85" />
+    <!-- Neck -->
+    <path d="M216 266 L216 332 C216 346 264 346 264 332 L264 266 Z" fill="#6F6F6F" />
+    <!-- Head Silhouette with high-contrast monochrome shading -->
+    <ellipse cx="240" cy="198" rx="58" ry="72" fill="url(#skinTone)" stroke="url(#rimLight)" stroke-width="1.5" />
+    <!-- Hairline Contour -->
+    <path d="M182 186 C182 132 212 114 244 114 C278 114 298 140 298 182 C288 158 266 148 238 148 C208 148 192 162 182 186 Z" fill="#2A2A2A" />
+    <!-- Minimal Editorial Glasses / Brow Shadow -->
+    <path d="M204 188 Q222 182 236 188 M244 188 Q258 182 276 188" fill="none" stroke="#1F1F1F" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+</svg>

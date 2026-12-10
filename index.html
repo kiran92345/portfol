@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" data-grain="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Your Name — Web &amp; UI/UX Designer | Freelance Portfolio</title>
+  <meta name="description" content="Freelance portfolio of Your Name: web development, UI/UX design, brochure design, video editing, photo retouching, and poster design." />
+  <meta name="theme-color" content="#121212" />
+  <link rel="canonical" href="https://yourdomain.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Your Name — Web &amp; UI/UX Designer" />
+  <meta property="og:description" content="Freelance web development, UI/UX design, brochure layout, video editing, photo retouching, and poster design." />
+  <meta property="og:url" content="https://yourdomain.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23FD6F00' stroke-width='3'/%3E%3Cpath d='M18 20 L27 34 L36 20 M27 34 L27 46 M41 46 L41 20 L48 34' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!--
+    Google Fonts (sole external request).
+    To self-host: save WOFF2 files in assets/fonts/, remove these links,
+    and uncomment @font-face in css/style.css.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Your Name",
+    "jobTitle": "Web & UI/UX Designer",
+    "url": "https://yourdomain.com/",
+    "email": "mailto:hello@yourdomain.com",
+    "sameAs": [
+      "https://linkedin.com/in/your-handle",
+      "https://github.com/your-handle",
+      "https://instagram.com/your-handle"
+    ]
+  }
+  </script>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/rubber-segment.js"></script>
+  <script defer src="js/scrambled-text.js"></script>
+  <script defer src="js/specular-button.js"></script>
+  <script defer src="js/text-loop.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- Warm Obsidian Ambient Glow, Continuous WebGL2 Particles & Subtle Film Grain -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__glow atmosphere__glow--amber"></div>
+    <div class="atmosphere__glow atmosphere__glow--deep"></div>
+    <div class="atmosphere__grain"></div>
+  </div>
+  <div id="bg-particles" class="particles-container bg-particles" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" role="presentation">
+    <div class="preloader__inner">
+      <svg class="preloader__svg" viewBox="0 0 96 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="preloaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FD6F00" />
+            <stop offset="100%" stop-color="#CA5900" />
+          </linearGradient>
+        </defs>
+        <rect class="preloader__stroke" x="8" y="8" width="80" height="80" rx="18" fill="none" stroke="url(#preloaderGrad)" stroke-width="2.5" />
+        <path class="preloader__stroke" d="M26 32 L38 50 L50 32 M38 50 L38 66 M57 66 L57 32 L70 50" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <button id="preloader-skip" class="preloader__skip" type="button">Skip intro</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header (Matches Template: LOGO | Nav Links | Hire Me CTA) -->
+  <header id="site-header" class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-wordmark" href="#home" aria-label="Home">
+        <span data-bind="logoText">LOGO</span>
+      </a>
+
+      <nav id="nav-rubber-segment" class="nav-links rubber-segment" aria-label="Primary navigation">
+        <a class="rubber-segment__item" href="#home" data-rs-value="#home" aria-current="page">Home</a>
+        <a class="rubber-segment__item" href="#services" data-rs-value="#services">Services</a>
+        <a class="rubber-segment__item" href="#about" data-rs-value="#about">About me</a>
+        <a class="rubber-segment__item" href="#projects" data-rs-value="#projects">Portfolio</a>
+        <a class="rubber-segment__item" href="#contact" data-rs-value="#contact">Contact me</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-toggle-reduce aria-pressed="false" aria-label="Toggle reduced visual effects" title="Reduce effects">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+          </svg>
+        </button>
+
+        <button id="cmd-trigger" type="button" class="icon-btn" aria-label="Open command palette">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <kbd class="icon-btn__kbd">Ctrl+K</kbd>
+        </button>
+
+        <a class="specular-button specular-button--sm nav-cta-desktop" href="#contact" data-specular-hire data-specular-size="sm">Hire Me</a>
+
+        <button id="menu-open" type="button" class="icon-btn menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+    </div>
+  </header>
+
+  <!-- Full-screen Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
+    <div class="mobile-menu__top">
+      <span class="brand-wordmark" data-bind="logoText">LOGO</span>
+      <button id="menu-close" type="button" class="icon-btn" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-menu__nav" aria-label="Mobile links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About me</a>
+      <a href="#projects">Portfolio</a>
+      <a href="#contact">Contact me</a>
+    </nav>
+
+    <div class="mobile-menu__footer">
+      <button type="button" class="btn btn--ghost btn--sm" data-toggle-reduce aria-pressed="false">Reduce Effects</button>
+      <a class="specular-button specular-button--sm" href="#contact" data-specular-hire data-specular-size="sm">Hire Me</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- HERO: SPLIT 2-COLUMN TEMPLATE -->
+    <section id="home" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__info">
+          <p id="hero-greeting" class="hero__greeting">Hi I am</p>
+          <p id="hero-name" class="hero__name">Your Name</p>
+          <h1 id="hero-rotating-title" class="hero__title" aria-label="Web &amp; UI/UX Designer">
+            Web &amp; UI/UX Designer
+          </h1>
+
+          <div class="hero__socials" aria-label="Social links">
+            <a class="social-circle" data-social="instagram" href="https://instagram.com/your-handle" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </a>
+            <a class="social-circle" data-social="linkedin" href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 11v6M8 8v.01M12 17v-6c0-1.5 1-2.5 2.5-2.5S17 9.5 17 11v6" stroke-linecap="round" />
+              </svg>
+            </a>
+            <a class="social-circle" data-social="github" href="https://github.com/your-handle" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="social-circle" data-social="email" href="mailto:hello@yourdomain.com" aria-label="Email Your Name">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero__cta">
+            <a class="specular-button specular-button--md magnetic-btn" href="#contact" data-specular-hire data-specular-size="md">Hire Me</a>
+            <button id="resume-download-btn" type="button" class="btn btn--ghost">Download CV</button>
+          </div>
+
+          <div id="hero-stats" class="hero-stats" aria-label="Sample key figures"></div>
+          <p class="hero-stats__caption">Sample metrics • Editable in js/config.js or Edit Mode</p>
+        </div>
+
+        <div class="hero__visual">
+          <div id="hero-profile-circle" class="hero-circle">
+            <span class="hero-circle__orbit" aria-hidden="true"></span>
+            <div class="hero-circle__frame">
+              <img id="hero-avatar-img" class="hero-circle__img" src="assets/images/avatar-placeholder.svg" alt="Monochrome studio portrait placeholder for Your Name" width="480" height="480" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REACT BITS <TextLoop /> SKILLS RIBBON (STRAIGHT LINE, CONTINUOUS ROLL) -->
+    <div class="text-loop-band" aria-label="Core creative and technical skills">
+      <div id="skills-text-loop" class="text-loop"></div>
+    </div>
+
+    <!-- SERVICES (6 MATTE CARDS) -->
+    <section id="services" class="section section--defer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Services</span>
+          <h2 class="section-title">What I craft for clients.</h2>
+          <p class="section-lead">Six specialized creative and technical services delivered with cohesive typography, speed, and polish.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="glass-card spotlight-card tilt-card service-card" data-reveal style="--i:0">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 class="service-card__title" style="margin-top:1rem;">Web Development</h3>
+              <p style="margin-top:0.5rem;">Responsive, fast, and accessible websites built with semantic HTML5, clean CSS3, and modular JavaScript. Engineered for Core Web Vitals and zero bloat.</p>
+            </div>
+            <div>
+              <div class="service-card__tags">
+                <span class="pill">HTML5 / CSS3</span>
+                <span class="pill">Vanilla JS</span>
+                <span class="pill">Responsive</span>
+              </div>
+              <a class="service-card__link" href="#projects?filter=web" data-service-filter="web">
+                View Web projects <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card service-card" data-reveal style="--i:1">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <path d="M3 9h18M9 9v11" />
+                </svg>
+              </div>
+              <h3 class="service-card__title" style="margin-top:1rem;">Website UI/UX Design</h3>
+              <p style="margin-top:0.5rem;">Research-led interfaces, wireframes, and interactive prototypes structured with scalable design systems. Focused on clear hierarchy and conversion.</p>
+            </div>
+            <div>
+              <div class="service-card__tags">
+                <span class="pill">Wireframes</span>
+                <span class="pill">Prototypes</span>
+                <span class="pill">Design Tokens</span>
+              </div>
+              <a class="service-card__link" href="#projects?filter=web" data-service-filter="web">
+                View UI/UX projects <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card service-card" data-reveal style="--i:2">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M4 5l6-2 4 2 6-2v16l-6 2-4-2-6 2V5z" stroke-linejoin="round" />
+                  <path d="M10 3v16M14 5v16" />
+                </svg>
+              </div>
+              <h3 class="service-card__title" style="margin-top:1rem;">Brochure Design</h3>
+              <p style="margin-top:0.5rem;">Print-ready tri-folds, lookbooks, and corporate capability brochures anchored by crisp Swiss typographic grids and press-ready CMYK tolerances.</p>
+            </div>
+            <div>
+              <div class="service-card__tags">
+                <span class="pill">Print-Ready</span>
+                <span class="pill">Grids</span>
+                <span class="pill">Editorial</span>
+              </div>
+              <a class="service-card__link" href="#projects?filter=brochure" data-service-filter="brochure">
+                View Brochures <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card service-card" data-reveal style="--i:3">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3" y="6" width="14" height="12" rx="2.5" />
+                  <path d="M17 10l4-2.5v9L17 14" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 class="service-card__title" style="margin-top:1rem;">Video Editing</h3>
+              <p style="margin-top:0.5rem;">Storytelling cuts, beat-synced pacing, colour grading, motion graphics, and clean captions mastered for horizontal web films and vertical reels.</p>
+            </div>
+            <div>
+              <div class="service-card__tags">
+                <span class="pill">Story Cuts</span>
+                <span class="pill">Colour Grade</span>
+                <span class="pill">Motion Type</span>
+              </div>
+              <a class="service-card__link" href="#projects?filter=video" data-service-filter="video">
+                View Video work <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card service-card" data-reveal style="--i:4">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="3.5" />
+                  <path d="M12 3v3m0 12v3M3 12h3m12 0h3" />
+                </svg>
+              </div>
+              <h3 class="service-card__title" style="margin-top:1rem;">Photo Editing</h3>
+              <p style="margin-top:0.5rem;">Non-destructive retouching, tone-matched colour correction, background cleanup, and product compositing that elevates realism and polish.</p>
+            </div>
+            <div>
+              <div class="service-card__tags">
+                <span class="pill">Retouching</span>
+                <span class="pill">Compositing</span>
+                <span class="pill">Product</span>
+              </div>
+              <a class="service-card__link" href="#projects?filter=photo" data-service-filter="photo">
+                View Photo work <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card tilt-card service-card" data-reveal style="--i:5">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="5" y="3" width="14" height="18" rx="2" />
+                  <path d="M8.5 8.5h7M8.5 13h5M8.5 16.5h7" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="service-card__title" style="margin-top:1rem;">Poster &amp; Graphic Design</h3>
+              <p style="margin-top:0.5rem;">Bold event posters, social campaign creatives, and brand identity assets crafted for instant legibility across print and digital feeds.</p>
+            </div>
+            <div>
+              <div class="service-card__tags">
+                <span class="pill">Event Posters</span>
+                <span class="pill">Campaign Art</span>
+                <span class="pill">Identity</span>
+              </div>
+              <a class="service-card__link" href="#projects?filter=poster" data-service-filter="poster">
+                View Posters <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME + TOOLS & SKILLS -->
+    <section id="about" class="section section--defer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">About Me</span>
+          <h2 class="section-title">Crafted across code, design, and post-production.</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card spotlight-card about-story" data-reveal>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;justify-content:space-between;">
+              <span class="pill pill--live">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="availability-text">Open for projects</span>
+              </span>
+              <span id="hero-intro" class="text-muted" style="font-size:0.9rem;"></span>
+            </div>
+            <p id="about-story-text" style="font-size:1.06rem;color:#D6D6D6;"></p>
+          </article>
+        </div>
+
+        <div class="skills-grid">
+          <div class="glass-card skill-group" data-reveal style="--i:0">
+            <h3 class="skill-group__title">Design <span class="mono text-accent">UI / Print</span></h3>
+            <div class="skill-list">
+              <div>
+                <div class="skill-item__meta"><span>Figma &amp; Design Systems</span><span class="skill-item__pct">94%</span></div>
+                <div class="skill-meter"><div class="skill-meter__fill" style="--level:0.94"></div></div>
+              </div>
+              <div>
+                <div class="skill-item__meta"><span>InDesign &amp; Illustrator</span><span class="skill-item__pct">88%</span></div>
+                <div class="skill-meter"><div class="skill-meter__fill" style="--level:0.88"></div></div>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="pill">Wireframing</span>
+              <span class="pill">Typography</span>
+              <span class="pill">Grids</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-group" data-reveal style="--i:1">
+            <h3 class="skill-group__title">Code <span class="mono text-accent">Frontend</span></h3>
+            <div class="skill-list">
+              <div>
+                <div class="skill-item__meta"><span>HTML5 &amp; CSS3</span><span class="skill-item__pct">96%</span></div>
+                <div class="skill-meter"><div class="skill-meter__fill" style="--level:0.96"></div></div>
+              </div>
+              <div>
+                <div class="skill-item__meta"><span>Vanilla JavaScript</span><span class="skill-item__pct">92%</span></div>
+                <div class="skill-meter"><div class="skill-meter__fill" style="--level:0.92"></div></div>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="pill">WCAG 2.2 AA</span>
+              <span class="pill">SVG</span>
+              <span class="pill">Performance</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-group" data-reveal style="--i:2">
+            <h3 class="skill-group__title">Video <span class="mono text-accent">Motion</span></h3>
+            <div class="skill-list">
+              <div>
+                <div class="skill-item__meta"><span>Premiere Pro &amp; Resolve</span><span class="skill-item__pct">90%</span></div>
+                <div class="skill-meter"><div class="skill-meter__fill" style="--level:0.9"></div></div>
+              </div>
+              <div>
+                <div class="skill-item__meta"><span>After Effects</span><span class="skill-item__pct">85%</span></div>
+                <div class="skill-meter"><div class="skill-meter__fill" style="--level:0.85"></div></div>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="pill">Pacing</span>
+              <span class="pill">Captions</span>
+              <span class="pill">LUTs</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-group" data-reveal style="--i:3">
+            <h3 class="skill-group__title">Photo <span class="mono text-accent">Retouch</span></h3>
+            <div class="skill-list">
+              <div>
+                <div class="skill-item__meta"><span>Adobe Photoshop</span><span class="skill-item__pct">93%</span></div>
+                <div class="skill-meter"><div class="skill-meter__fill" style="--level:0.93"></div></div>
+              </div>
+              <div>
+                <div class="skill-item__meta"><span>Lightroom Grading</span><span class="skill-item__pct">89%</span></div>
+                <div class="skill-meter"><div class="skill-meter__fill" style="--level:0.89"></div></div>
+              </div>
+            </div>
+            <div class="skill-chips">
+              <span class="pill">Compositing</span>
+              <span class="pill">Cleanup</span>
+              <span class="pill">Tones</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SHOWCASE -->
+    <section id="projects" class="section section--defer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Portfolio</span>
+          <h2 class="section-title">Selected sample projects.</h2>
+          <p class="section-lead">All items carry a <strong>Sample Concept</strong> badge—replace them with your real case studies in <code>js/projects.js</code> or Edit Mode.</p>
+        </div>
+
+        <div class="projects-toolbar">
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Development</button>
+            <button type="button" class="filter-btn" data-filter="brochure" aria-pressed="false">Brochure Design</button>
+            <button type="button" class="filter-btn" data-filter="video" aria-pressed="false">Video Editing</button>
+            <button type="button" class="filter-btn" data-filter="photo" aria-pressed="false">Photo Editing</button>
+            <button type="button" class="filter-btn" data-filter="poster" aria-pressed="false">Poster Design</button>
+          </div>
+          <p id="projects-count" class="projects-count" aria-live="polite">Showing 12 of 12 (All Projects)</p>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER PHOTO RETOUCHING SLIDER -->
+    <section id="before-after" class="section section--defer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Photo Editing</span>
+          <h2 class="section-title">Raw exposure vs. final grade.</h2>
+          <p class="section-lead">Drag the slider—or use Left / Right arrow keys—to compare unretouched vs. finished generated SVG studio artwork.</p>
+        </div>
+
+        <div class="glass-card compare-wrap" data-reveal>
+          <div id="compare-stage" class="compare-stage">
+            <div class="compare-stage__layer compare-stage__before" aria-hidden="true">
+              <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+                <rect width="1200" height="675" fill="#2A2A2A" />
+                <ellipse cx="600" cy="540" rx="280" ry="38" fill="#1E1E1E" />
+                <rect x="430" y="130" width="340" height="390" rx="44" fill="#3D3D3D" stroke="#5A5A5A" stroke-width="4" />
+                <circle cx="600" cy="325" r="118" fill="#2E2E2E" stroke="#666666" stroke-width="6" />
+                <circle cx="600" cy="325" r="78" fill="#363636" />
+                <path d="M600 265 L600 325 L645 352" stroke="#929292" stroke-width="6" stroke-linecap="round" fill="none" />
+                <circle cx="310" cy="210" r="5" fill="#4E4E4E" />
+                <circle cx="845" cy="180" r="7" fill="#525252" />
+                <circle cx="545" cy="285" r="14" fill="#FFFFFF" fill-opacity="0.14" />
+              </svg>
+            </div>
+
+            <div class="compare-stage__layer compare-stage__after" aria-hidden="true">
+              <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <radialGradient id="afterBg" cx="50%" cy="42%" r="65%">
+                    <stop offset="0%" stop-color="#291D14" />
+                    <stop offset="60%" stop-color="#141414" />
+                    <stop offset="100%" stop-color="#0C0C0C" />
+                  </radialGradient>
+                  <linearGradient id="afterMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FD6F00" />
+                    <stop offset="100%" stop-color="#FF9A4D" />
+                  </linearGradient>
+                </defs>
+                <rect width="1200" height="675" fill="url(#afterBg)" />
+                <ellipse cx="600" cy="542" rx="260" ry="32" fill="#FD6F00" fill-opacity="0.16" />
+                <rect x="430" y="130" width="340" height="390" rx="44" fill="#171717" stroke="url(#afterMetal)" stroke-width="4" />
+                <circle cx="600" cy="325" r="118" fill="#101010" stroke="url(#afterMetal)" stroke-width="6" />
+                <circle cx="600" cy="325" r="80" fill="#1B1B1B" stroke="rgba(253,111,0,0.45)" stroke-width="2" />
+                <path d="M600 262 L600 325 L648 354" stroke="#FD6F00" stroke-width="6" stroke-linecap="round" fill="none" />
+                <circle cx="600" cy="325" r="10" fill="#FFFFFF" />
+                <path d="M460 175 Q600 142 740 175" stroke="#FD6F00" stroke-opacity="0.55" stroke-width="3" fill="none" />
+              </svg>
+            </div>
+
+            <span class="compare-stage__label compare-stage__label--after">After // Retouched</span>
+            <span class="compare-stage__label compare-stage__label--before">Before // Raw</span>
+
+            <button
+              id="compare-handle"
+              class="compare-handle"
+              type="button"
+              role="slider"
+              aria-label="Before and after comparison position"
+              aria-valuemin="4"
+              aria-valuemax="96"
+              aria-valuenow="52"
+            >
+              <span class="compare-handle__knob" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK PROCESS TIMELINE -->
+    <section id="process" class="section section--defer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Process</span>
+          <h2 class="section-title">From brief to final delivery.</h2>
+        </div>
+
+        <ol id="process-timeline" class="timeline">
+          <div class="timeline__rail" aria-hidden="true">
+            <div id="timeline-progress" class="timeline__progress"></div>
+          </div>
+
+          <li class="glass-card spotlight-card timeline-step" data-reveal style="--i:0">
+            <span class="timeline-step__node" aria-hidden="true"></span>
+            <span class="mono text-accent">Step 01</span>
+            <h3>Discover</h3>
+            <p>Align on audience, core objectives, format specs, and delivery schedule before design or engineering begins.</p>
+          </li>
+
+          <li class="glass-card spotlight-card timeline-step" data-reveal style="--i:1">
+            <span class="timeline-step__node" aria-hidden="true"></span>
+            <span class="mono text-accent">Step 02</span>
+            <h3>Design</h3>
+            <p>Shape visual hierarchy, wireframes, typography, or storyboards with clear review checkpoints.</p>
+          </li>
+
+          <li class="glass-card spotlight-card timeline-step" data-reveal style="--i:2">
+            <span class="timeline-step__node" aria-hidden="true"></span>
+            <span class="mono text-accent">Step 03</span>
+            <h3>Build / Produce</h3>
+            <p>Craft responsive semantic code or master print, video, and retouched files cleanly.</p>
+          </li>
+
+          <li class="glass-card spotlight-card timeline-step" data-reveal style="--i:3">
+            <span class="timeline-step__node" aria-hidden="true"></span>
+            <span class="mono text-accent">Step 04</span>
+            <h3>Deliver</h3>
+            <p>Verify accessibility, responsive breakpoints, and export packages for an effortless launch.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SAMPLE TESTIMONIALS -->
+    <section id="testimonials" class="section section--defer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Sample Testimonials</span>
+          <h2 class="section-title">Client feedback layout.</h2>
+          <p class="section-lead">Marked as <strong>Sample content</strong> — replace or remove these placeholder quotes with real client reviews.</p>
+        </div>
+
+        <div class="carousel-controls">
+          <span class="pill pill--sample">Sample content • Fictional placeholders</span>
+          <div style="display:flex;gap:0.5rem;">
+            <button id="carousel-prev" type="button" class="icon-btn" aria-label="Previous testimonial">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <button id="carousel-next" type="button" class="icon-btn" aria-label="Next testimonial">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="testimonials-track" class="carousel-track" tabindex="0" aria-label="Sample testimonials">
+          <article class="glass-card spotlight-card testimonial-card">
+            <p class="testimonial-card__quote">“Placeholder quote: Sharp execution, clean code, and calm communication from concept through launch.”</p>
+            <div>
+              <strong>Sample Client A</strong>
+              <div class="text-muted" style="font-size:0.88rem;">Founder, Fictional Studio • Sample content</div>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card testimonial-card">
+            <p class="testimonial-card__quote">“Placeholder quote: Having our web UI, print brochure, and launch video handled cohesively saved weeks.”</p>
+            <div>
+              <strong>Sample Client B</strong>
+              <div class="text-muted" style="font-size:0.88rem;">Marketing Lead, Fictional Brand • Sample content</div>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card testimonial-card">
+            <p class="testimonial-card__quote">“Placeholder quote: Consistent eye for typography, colour accuracy, and responsive mobile polish.”</p>
+            <div>
+              <strong>Sample Client C</strong>
+              <div class="text-muted" style="font-size:0.88rem;">Creative Director, Fictional Agency • Sample content</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section--defer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">Frequently asked questions.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>What services can I book?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__body">
+              <p>Web development, website UI/UX design, print &amp; digital brochures, video editing, photo retouching, and poster/graphic design.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do I customize this template with my own work?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__body">
+              <p>Edit <code>js/config.js</code> and <code>js/projects.js</code>, or press <kbd>Ctrl+Shift+E</kbd> (or visit <code>?edit=1</code>) to preview edits live and export updated JS files.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How does the Download CV button work?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__body">
+              <p>Place your PDF at <code>assets/resume/resume.pdf</code> (or upload a preview PDF inside Edit Mode). If no PDF exists yet, a helpful toast explains how to add one.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section--defer">
+      <div class="container">
+        <div class="glass-card contact-panel" data-reveal>
+          <div style="display:grid;gap:var(--space-3);">
+            <div>
+              <span class="pill pill--live" style="margin-bottom:var(--space-2);">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="contact-availability-text">Open for projects</span>
+              </span>
+              <h2 class="section-title">Let's build something remarkable.</h2>
+              <p style="margin-top:0.75rem;">
+                Placeholder contact links are shown below—update them in <code>js/config.js</code> before publishing.
+              </p>
+            </div>
+
+            <div class="contact-channels">
+              <div class="channel-card">
+                <span class="mono text-accent">Email (Placeholder)</span>
+                <a data-social="email" data-show-text="true" href="mailto:hello@yourdomain.com" style="font-weight:600;word-break:break-word;">hello@yourdomain.com</a>
+                <div>
+                  <button id="copy-email-btn" type="button" class="btn btn--ghost btn--sm">Copy Email</button>
+                </div>
+              </div>
+
+              <div class="channel-card">
+                <span class="mono text-accent">WhatsApp (Placeholder)</span>
+                <a data-social="whatsapp" data-show-text="true" href="https://wa.me/000000000000" target="_blank" rel="noopener noreferrer" style="font-weight:600;">+00 000 000 0000</a>
+              </div>
+
+              <div class="channel-card">
+                <span class="mono text-accent">LinkedIn</span>
+                <a data-social="linkedin" href="https://linkedin.com/in/your-handle" target="_blank" rel="noopener noreferrer" style="font-weight:600;">linkedin.com/in/your-handle</a>
+              </div>
+
+              <div class="channel-card">
+                <span class="mono text-accent">GitHub</span>
+                <a data-social="github" href="https://github.com/your-handle" target="_blank" rel="noopener noreferrer" style="font-weight:600;">github.com/your-handle</a>
+              </div>
+
+              <div class="channel-card">
+                <span class="mono text-accent">Instagram</span>
+                <a data-social="instagram" href="https://instagram.com/your-handle" target="_blank" rel="noopener noreferrer" style="font-weight:600;">instagram.com/your-handle</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="honeypot-field" aria-hidden="true">
+              <label for="cf-gotcha">Leave this blank</label>
+              <input id="cf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-name">Your Name</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Alex Morgan" />
+                <span id="cf-name-error" class="field__error" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="cf-email">Email Address</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+                <span id="cf-email-error" class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-type">Project Type</label>
+                <select id="cf-type" name="projectType" required>
+                  <option value="">Select a service...</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Website UI/UX Design">Website UI/UX Design</option>
+                  <option value="Brochure Design">Brochure Design</option>
+                  <option value="Video Editing">Video Editing</option>
+                  <option value="Photo Editing">Photo Editing</option>
+                  <option value="Poster &amp; Graphic Design">Poster &amp; Graphic Design</option>
+                </select>
+                <span id="cf-type-error" class="field__error" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="cf-budget">Estimated Budget</label>
+                <select id="cf-budget" name="budget" required>
+                  <option value="">Select range...</option>
+                  <option value="Under $500">Under $500</option>
+                  <option value="$500 – $1,500">$500 – $1,500</option>
+                  <option value="$1,500 – $3,500">$1,500 – $3,500</option>
+                  <option value="$3,500+">$3,500+</option>
+                </select>
+                <span id="cf-budget-error" class="field__error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cf-message">Project Brief</label>
+              <textarea id="cf-message" name="message" required placeholder="Tell me about your goals, timeline, and scope..."></textarea>
+              <span id="cf-message-error" class="field__error" aria-live="polite"></span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+              <button type="submit" class="btn btn--primary magnetic-btn">Send Inquiry</button>
+              <span class="text-muted" style="font-size:0.82rem;">Uses a prefilled <code>mailto:</code> fallback until connected to Formspree or Netlify Forms.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span>&copy; <span id="footer-year">2026</span> <span data-bind="brandName">Your Name</span></span>
+        <span>&bull;</span>
+        <span>Built with HTML, CSS and JS</span>
+      </div>
+      <div class="footer-meta">
+        <button id="footer-edit-btn" type="button" class="btn btn--ghost btn--sm">Edit Mode (Local)</button>
+        <a class="btn btn--ghost btn--sm" href="#home">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <dialog id="project-modal" class="project-modal" aria-labelledby="modal-title">
+    <div class="project-modal__shell">
+      <div class="project-modal__header">
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+          <span id="modal-category" class="pill">Category</span>
+          <span id="modal-sample-notice" class="pill pill--sample">Sample Concept — placeholder to replace</span>
+        </div>
+        <button id="modal-close" type="button" class="icon-btn" aria-label="Close project details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="project-modal__body">
+        <div id="modal-preview-wrap" class="project-modal__preview">
+          <img id="modal-image" src="" alt="" width="800" height="500" />
+          <video id="modal-video" controls playsinline hidden style="width:100%;aspect-ratio:16/10;background:#000;"></video>
+          <button id="modal-video-play" type="button" class="project-modal__video-play" aria-label="Play project video" hidden>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
+          </button>
+        </div>
+
+        <div style="display:grid;gap:0.75rem;">
+          <h2 id="modal-title" style="font-size:clamp(1.45rem,2.4vw,2.1rem);">Project Title</h2>
+          <p id="modal-description"></p>
+        </div>
+
+        <dl class="project-modal__meta">
+          <div><dt>Role</dt><dd id="modal-role"></dd></div>
+          <div><dt>Tools</dt><dd id="modal-tools"></dd></div>
+          <div><dt>Year</dt><dd id="modal-year"></dd></div>
+        </dl>
+
+        <div>
+          <h3 class="mono text-accent" style="margin-bottom:0.5rem;">Key Outcomes</h3>
+          <ul id="modal-outcomes" class="project-modal__outcomes"></ul>
+        </div>
+
+        <div id="modal-tags" style="display:flex;flex-wrap:wrap;gap:0.45rem;"></div>
+      </div>
+
+      <div class="project-modal__footer">
+        <button id="modal-prev" type="button" class="btn btn--ghost btn--sm">&larr; Prev Project</button>
+        <button id="modal-next" type="button" class="btn btn--ghost btn--sm">Next Project &rarr;</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- COMMAND PALETTE -->
+  <dialog id="command-palette" class="cmd-palette" aria-label="Command palette">
+    <div class="cmd-palette__head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.35-4.35" />
+      </svg>
+      <input id="cmd-input" class="cmd-palette__input" type="text" placeholder="Type a command or section..." aria-label="Search commands" />
+      <kbd class="mono text-muted">ESC</kbd>
+    </div>
+    <div id="cmd-list" class="cmd-palette__list" role="listbox" aria-label="Available commands"></div>
+  </dialog>
+
+  <!-- LOCAL-PREVIEW EDIT MODE PANEL -->
+  <aside id="edit-panel" class="edit-panel" aria-label="Local Preview Edit Mode" hidden>
+    <div class="edit-panel__head">
+      <strong style="font-family:var(--font-display);">Edit Mode (Local Preview)</strong>
+      <button id="edit-close-x" type="button" class="icon-btn" aria-label="Close edit mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="edit-panel__notice">
+      Changes are saved only in this browser. To publish, replace files in <code>/assets</code> and update <code>config.js</code>, then upload the site.
+    </div>
+
+    <div class="edit-panel__body">
+      <div class="field">
+        <label for="edit-logo">Navbar Logo Text</label>
+        <input id="edit-logo" type="text" />
+      </div>
+      <div class="field">
+        <label for="edit-name">Brand Name</label>
+        <input id="edit-name" type="text" />
+      </div>
+      <div class="field">
+        <label for="edit-title">Primary Hero Role</label>
+        <input id="edit-title" type="text" />
+      </div>
+      <div class="field">
+        <label for="edit-intro">About Intro</label>
+        <textarea id="edit-intro" style="min-height:80px;"></textarea>
+      </div>
+      <div class="field">
+        <label for="edit-portrait-file">Portrait Image (max 5 MB, IndexedDB)</label>
+        <input id="edit-portrait-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+      </div>
+      <div class="field">
+        <label for="edit-resume-file">CV / Resume PDF (local preview)</label>
+        <input id="edit-resume-file" type="file" accept="application/pdf" />
+      </div>
+
+      <div class="edit-panel__project-box">
+        <span class="mono text-accent">Edit Selected Project</span>
+        <div class="field">
+          <label for="edit-proj-select">Project</label>
+          <select id="edit-proj-select"></select>
+        </div>
+        <div class="field">
+          <label for="edit-proj-title">Title</label>
+          <input id="edit-proj-title" type="text" />
+        </div>
+        <div class="field">
+          <label for="edit-proj-category">Category</label>
+          <select id="edit-proj-category">
+            <option value="web">Web Development</option>
+            <option value="brochure">Brochure Design</option>
+            <option value="video">Video Editing</option>
+            <option value="photo">Photo Editing</option>
+            <option value="poster">Poster Design</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-proj-desc">Short Description</label>
+          <textarea id="edit-proj-desc" style="min-height:70px;"></textarea>
+        </div>
+        <div class="field">
+          <label for="edit-proj-file">Thumbnail Image (max 5 MB)</label>
+          <input id="edit-proj-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+        </div>
+      </div>
+    </div>
+
+    <div class="edit-panel__footer">
+      <button id="edit-export-config" type="button" class="btn btn--primary btn--sm">Export config.js</button>
+      <button id="edit-export-projects" type="button" class="btn btn--ghost btn--sm">Export projects.js</button>
+      <button id="edit-reset" type="button" class="btn btn--ghost btn--sm">Reset</button>
+      <button id="edit-exit" type="button" class="btn btn--ghost btn--sm">Exit</button>
+    </div>
+  </aside>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="custom-cursor__ring"></div>
+    <div class="custom-cursor__dot"></div>
+  </div>
+</body>
+</html>

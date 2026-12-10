@@ -1,0 +1,7 @@
+Place your real PDF resume in this folder and name it:
+
+  resume.pdf
+
+Or update `resume.path` inside `js/config.js` to point to your chosen filename.
+Until a real PDF exists at that path, clicking "Download Resume" on the site
+safely displays an instructional toast instead of a broken 404 download.
