@@ -575,6 +575,7 @@
     };
 
     const onScroll = (e) => {
+      if (!visible || document.hidden || manuallyPaused) return;
       const source = e.target;
       const isPage = source === document || source === document.documentElement || source === document.body;
       if (!isPage && !(source instanceof Node && source.contains(rootEl))) return;
@@ -611,10 +612,11 @@
     });
     observer.observe(rootEl);
 
-    document.addEventListener('visibilitychange', () => {
+    const onVisChange = () => {
       if (!document.hidden) start();
       else stop();
-    });
+    };
+    document.addEventListener('visibilitychange', onVisChange);
 
     measure();
     apply();
@@ -636,6 +638,7 @@
       destroy() {
         stop();
         observer.disconnect();
+        document.removeEventListener('visibilitychange', onVisChange);
         rootEl.style.cursor = '';
         rootEl.removeEventListener('pointerenter', onEnter);
         rootEl.removeEventListener('pointerleave', onLeave);

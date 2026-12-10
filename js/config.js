@@ -15,14 +15,14 @@
       // Small greeting line above your name in the hero ("Hi I am").
       greeting: 'Hi I am',
       // Your display name shown below the greeting, in the navbar/footer, and SEO schema.
-      name: 'Your Name',
+      name: 'AMILINENI YASWANTH',
       // 2-character initials used in the preloader monogram.
-      initials: 'YN',
+      initials: 'AY',
       // Primary display role headline in the hero (orange gradient).
-      title: 'Web & UI/UX Designer',
+      title: 'VIDEO CUM PHOTO/BROCHURE EDITOR',
       // Six core service titles cycled in the hero headline text effect.
       rotatingTitles: [
-        'Web & UI/UX Designer',
+        'VIDEO CUM PHOTO/BROCHURE EDITOR',
         'Web Development',
         'Brochure Design',
         'Video Editing',
@@ -32,10 +32,9 @@
     },
 
     profile: {
-      // Path to your portrait image. Replace assets/images/avatar-placeholder.svg
-      // with your own transparent or studio portrait (e.g. 'assets/images/portrait.png').
-      image: 'assets/images/avatar-placeholder.svg',
-      imageAlt: 'Monochrome studio portrait placeholder for Your Name',
+      // Portrait image shown inside the hero profile circle.
+      image: 'assets/images/profile-portrait.png',
+      imageAlt: 'Portrait of AMILINENI YASWANTH',
       availability: 'Open for projects',
       intro:
         'I design and build high-converting websites, editorial print layouts, and crisp visual campaigns—combining clean frontend code with sharp creative direction.',
@@ -52,23 +51,24 @@
     resume: {
       // Place your real PDF at assets/resume/resume.pdf before publishing.
       path: 'assets/resume/resume.pdf',
-      downloadName: 'Your-Name-CV.pdf'
+      downloadName: 'AMILINENI-YASWANTH-CV.pdf'
     },
 
     socials: {
       // Clearly marked placeholder contact details — replace before publishing.
       email: 'hello@yourdomain.com',
-      whatsappNumber: '000000000000',
-      whatsappDisplay: '+00 000 000 0000',
+      whatsappNumber: '919010602669',
+      whatsappDisplay: '+91 9010602669',
+      whatsappMessage: 'Hi',
       linkedin: 'https://linkedin.com/in/your-handle',
       github: 'https://github.com/your-handle',
       instagram: 'https://instagram.com/your-handle'
     },
 
     seo: {
-      title: 'Your Name — Web & UI/UX Designer | Freelance Portfolio',
+      title: 'AMILINENI YASWANTH — VIDEO CUM PHOTO/BROCHURE EDITOR | Freelance Portfolio',
       description:
-        'Freelance portfolio of Your Name: web development, UI/UX design, brochure design, video editing, photo retouching, and poster design.',
+        'Freelance portfolio of AMILINENI YASWANTH: web development, UI/UX design, brochure design, video editing, photo retouching, and poster design.',
       url: 'https://yourdomain.com/'
     },
 
@@ -81,8 +81,48 @@
     features: {
       cursor: true,
       particles: true,
+      profileOrbit: true,
       grain: true,
       preloader: true
+    },
+
+    metallicLogo: {
+      color: '#ffffff',
+      scale: 0.78,
+      edgeBend: 0.7,
+      density: 2.5,
+      softness: 0.12,
+      dispersion: 0.3,
+      distortion: 0.07,
+      angle: 70,
+      speed: 0.85
+    },
+
+    antigravity: {
+      // React Bits <Antigravity /> scoped strictly to the orbit around the profile circle.
+      colors: ['#FD6F00', '#FF9E4F', '#FFB377'],
+      colorMode: 'conic',
+      colorSpeed: 0.05,
+      particleShape: 'capsule',
+      count: 780,
+      particleSize: 0.95,
+      particleVariance: 1,
+      magnetRadius: 12,
+      ringRadius: 9.5,
+      fieldStrength: 12,
+      waveAmplitude: 0.35,
+      waveCount: 3,
+      waveSpeed: 0.4,
+      rotationSpeed: 0.45,
+      pulseSpeed: 3,
+      depthFactor: 1,
+      ambient: 0.12,
+      lerpSpeed: 0.05,
+      autoAnimate: true,
+      interactive: true,
+      clickBurst: true,
+      intro: true,
+      opacity: 0.95
     },
 
     particles: {

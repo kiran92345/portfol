@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Your Name — Web &amp; UI/UX Designer | Freelance Portfolio</title>
-  <meta name="description" content="Freelance portfolio of Your Name: web development, UI/UX design, brochure design, video editing, photo retouching, and poster design." />
+  <title>AMILINENI YASWANTH — VIDEO CUM PHOTO/BROCHURE EDITOR | Freelance Portfolio</title>
+  <meta name="description" content="Freelance portfolio of AMILINENI YASWANTH: web development, UI/UX design, brochure design, video editing, photo retouching, and poster design." />
   <meta name="theme-color" content="#121212" />
   <link rel="canonical" href="https://yourdomain.com/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Your Name — Web &amp; UI/UX Designer" />
+  <meta property="og:title" content="AMILINENI YASWANTH — VIDEO CUM PHOTO/BROCHURE EDITOR" />
   <meta property="og:description" content="Freelance web development, UI/UX design, brochure layout, video editing, photo retouching, and poster design." />
   <meta property="og:url" content="https://yourdomain.com/" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23FD6F00' stroke-width='3'/%3E%3Cpath d='M18 20 L27 34 L36 20 M27 34 L27 46 M41 46 L41 20 L48 34' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23FD6F00' stroke-width='3'/%3E%3Cpath d='M37 8L16 35H31L27 56L48 29H33L37 8Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
 
   <!--
     Google Fonts (sole external request).
@@ -23,8 +23,8 @@
   -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
 
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/animations.css" />
@@ -34,8 +34,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Your Name",
-    "jobTitle": "Web & UI/UX Designer",
+    "name": "AMILINENI YASWANTH",
+    "jobTitle": "VIDEO CUM PHOTO/BROCHURE EDITOR",
     "url": "https://yourdomain.com/",
     "email": "mailto:hello@yourdomain.com",
     "sameAs": [
@@ -50,10 +50,13 @@
   <script defer src="js/projects.js"></script>
   <script defer src="js/storage.js"></script>
   <script defer src="js/particles.js"></script>
+  <script defer src="js/antigravity.js"></script>
   <script defer src="js/rubber-segment.js"></script>
   <script defer src="js/scrambled-text.js"></script>
   <script defer src="js/specular-button.js"></script>
   <script defer src="js/text-loop.js"></script>
+  <script defer src="js/depth-carousel.js"></script>
+  <script defer src="js/metallic-paint.js"></script>
   <script defer src="js/effects.js"></script>
   <script defer src="js/main.js"></script>
 </head>
@@ -89,7 +92,8 @@
   <header id="site-header" class="site-header">
     <div class="container nav-bar">
       <a class="brand-wordmark" href="#home" aria-label="Home">
-        <span data-bind="logoText">LOGO</span>
+        <span class="brand-logo__mark" data-metallic-logo aria-hidden="true"></span>
+        <span class="brand-wordmark__text" data-bind="logoText">LOGO</span>
       </a>
 
       <nav id="nav-rubber-segment" class="nav-links rubber-segment" aria-label="Primary navigation">
@@ -101,11 +105,12 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="icon-btn" data-toggle-reduce aria-pressed="false" aria-label="Toggle reduced visual effects" title="Reduce effects">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
-          </svg>
-        </button>
+        <div class="uiverse-fx-switch" title="Background animations (On / Off)">
+          <input id="fx-toggle-nav" class="uiverse-fx-switch__input" type="checkbox" data-toggle-reduce checked aria-label="Background animations on (turn off)" />
+          <label class="uiverse-fx-switch__track" for="fx-toggle-nav">
+            <span class="uiverse-fx-switch__handle" aria-hidden="true"></span>
+          </label>
+        </div>
 
         <button id="cmd-trigger" type="button" class="icon-btn" aria-label="Open command palette">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -133,7 +138,10 @@
   <!-- Full-screen Mobile Menu -->
   <div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden>
     <div class="mobile-menu__top">
-      <span class="brand-wordmark" data-bind="logoText">LOGO</span>
+      <span class="brand-wordmark">
+        <span class="brand-logo__mark" data-metallic-logo aria-hidden="true"></span>
+        <span class="brand-wordmark__text" data-bind="logoText">LOGO</span>
+      </span>
       <button id="menu-close" type="button" class="icon-btn" aria-label="Close navigation menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18" />
@@ -150,7 +158,15 @@
     </nav>
 
     <div class="mobile-menu__footer">
-      <button type="button" class="btn btn--ghost btn--sm" data-toggle-reduce aria-pressed="false">Reduce Effects</button>
+      <div class="uiverse-fx-group">
+        <span class="uiverse-fx-group__label">Background FX</span>
+        <div class="uiverse-fx-switch" title="Background animations (On / Off)">
+          <input id="fx-toggle-mobile" class="uiverse-fx-switch__input" type="checkbox" data-toggle-reduce checked aria-label="Background animations on (turn off)" />
+          <label class="uiverse-fx-switch__track" for="fx-toggle-mobile">
+            <span class="uiverse-fx-switch__handle" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
       <a class="specular-button specular-button--sm" href="#contact" data-specular-hire data-specular-size="sm">Hire Me</a>
     </div>
   </div>
@@ -161,9 +177,9 @@
       <div class="container hero__grid">
         <div class="hero__info">
           <p id="hero-greeting" class="hero__greeting">Hi I am</p>
-          <p id="hero-name" class="hero__name">Your Name</p>
-          <h1 id="hero-rotating-title" class="hero__title" aria-label="Web &amp; UI/UX Designer">
-            Web &amp; UI/UX Designer
+          <p id="hero-name" class="hero__name">AMILINENI YASWANTH</p>
+          <h1 id="hero-rotating-title" class="hero__title" aria-label="VIDEO CUM PHOTO/BROCHURE EDITOR">
+            VIDEO CUM PHOTO/BROCHURE EDITOR
           </h1>
 
           <div class="hero__socials" aria-label="Social links">
@@ -185,7 +201,7 @@
                 <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a class="social-circle" data-social="email" href="mailto:hello@yourdomain.com" aria-label="Email Your Name">
+            <a class="social-circle" data-social="email" href="mailto:hello@yourdomain.com" aria-label="Email AMILINENI YASWANTH">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="M3 7l9 6 9-6" />
@@ -204,10 +220,11 @@
 
         <div class="hero__visual">
           <div id="hero-profile-circle" class="hero-circle">
-            <span class="hero-circle__orbit" aria-hidden="true"></span>
+            <div id="profile-antigravity" class="antigravity profile-antigravity" aria-hidden="true"></div>
             <div class="hero-circle__frame">
-              <img id="hero-avatar-img" class="hero-circle__img" src="assets/images/avatar-placeholder.svg" alt="Monochrome studio portrait placeholder for Your Name" width="480" height="480" />
+              <img id="hero-avatar-img" class="hero-circle__img" src="assets/images/profile-portrait.png" alt="Portrait of AMILINENI YASWANTH" width="480" height="480" />
             </div>
+            <span class="hero-circle__orbit" aria-hidden="true"></span>
           </div>
         </div>
       </div>
@@ -491,7 +508,7 @@
           <p id="projects-count" class="projects-count" aria-live="polite">Showing 12 of 12 (All Projects)</p>
         </div>
 
-        <div id="projects-grid" class="projects-grid"></div>
+        <div id="projects-grid" class="depth-carousel-wrap"></div>
       </div>
     </section>
 
@@ -729,8 +746,8 @@
               </div>
 
               <div class="channel-card">
-                <span class="mono text-accent">WhatsApp (Placeholder)</span>
-                <a data-social="whatsapp" data-show-text="true" href="https://wa.me/000000000000" target="_blank" rel="noopener noreferrer" style="font-weight:600;">+00 000 000 0000</a>
+                <span class="mono text-accent">WhatsApp</span>
+                <a data-social="whatsapp" data-show-text="true" href="https://wa.me/919010602669?text=Hi" target="_blank" rel="noopener noreferrer" style="font-weight:600;">+91 9010602669</a>
               </div>
 
               <div class="channel-card">
@@ -747,6 +764,26 @@
                 <span class="mono text-accent">Instagram</span>
                 <a data-social="instagram" href="https://instagram.com/your-handle" target="_blank" rel="noopener noreferrer" style="font-weight:600;">instagram.com/your-handle</a>
               </div>
+            </div>
+
+            <div class="contact-whatsapp-cta">
+              <a
+                class="uiverse-wa-btn"
+                data-social="whatsapp"
+                href="https://wa.me/919010602669?text=Hi"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact through WhatsApp (+91 9010602669)"
+              >
+                <span class="uiverse-wa-btn__shade" aria-hidden="true"></span>
+                <span class="uiverse-wa-btn__gloss" aria-hidden="true"></span>
+                <span class="uiverse-wa-btn__content">
+                  <svg class="uiverse-wa-btn__icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                  Contact Through WhatsApp
+                </span>
+              </a>
             </div>
           </div>
 
@@ -818,7 +855,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-meta">
-        <span>&copy; <span id="footer-year">2026</span> <span data-bind="brandName">Your Name</span></span>
+        <span>&copy; <span id="footer-year">2026</span> <span data-bind="brandName">AMILINENI YASWANTH</span></span>
         <span>&bull;</span>
         <span>Built with HTML, CSS and JS</span>
       </div>
@@ -882,12 +919,17 @@
   <!-- COMMAND PALETTE -->
   <dialog id="command-palette" class="cmd-palette" aria-label="Command palette">
     <div class="cmd-palette__head">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <path d="M21 21l-4.35-4.35" />
-      </svg>
-      <input id="cmd-input" class="cmd-palette__input" type="text" placeholder="Type a command or section..." aria-label="Search commands" />
-      <kbd class="mono text-muted">ESC</kbd>
+      <div class="uiverse-search-shell">
+        <div class="uiverse-search-bar">
+          <input id="cmd-input" class="uiverse-search-bar__input" type="text" placeholder="Type a command or section..." aria-label="Search commands" />
+          <svg viewBox="0 0 24 24" class="uiverse-search-bar__icon" aria-hidden="true">
+            <g>
+              <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"></path>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <kbd class="mono text-muted cmd-palette__esc">ESC</kbd>
     </div>
     <div id="cmd-list" class="cmd-palette__list" role="listbox" aria-label="Available commands"></div>
   </dialog>

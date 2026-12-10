@@ -21,10 +21,13 @@
   let lastFocusedBeforeModal = null;
   let cursorController = null;
   let particlesController = null;
+  let profileOrbitController = null;
   let navRubberController = null;
   let scrambledTitleController = null;
   let specularControllers = [];
   let textLoopController = null;
+  let depthCarouselController = null;
+  let metallicLogoControllers = [];
   let navScrollLockUntil = 0;
   let localAssetUrls = { portrait: null, resumePdf: null, projects: {} };
 
@@ -142,7 +145,9 @@
       a.href = `mailto:${email}`;
       if (a.dataset.showText === 'true') a.textContent = email;
     });
-    const waHref = `https://wa.me/${String(config.socials.whatsappNumber || '').replace(/\D/g, '')}`;
+    const waDigits = String(config.socials.whatsappNumber || '').replace(/\D/g, '');
+    const waText = encodeURIComponent(config.socials.whatsappMessage || 'Hi');
+    const waHref = `https://wa.me/${waDigits}?text=${waText}`;
     document.querySelectorAll('[data-social="whatsapp"]').forEach((a) => {
       a.href = waHref;
       if (a.dataset.showText === 'true') a.textContent = config.socials.whatsappDisplay;
@@ -195,7 +200,7 @@
   }
 
   /**
-   * Render project cards grid into #projects-grid.
+   * Render project cards into #projects-grid using <DepthCarousel />.
    */
   function renderProjectsGrid() {
     const grid = document.getElementById('projects-grid');
@@ -212,41 +217,63 @@
       countEl.textContent = `Showing ${list.length} of ${projects.length} (${label})`;
     }
 
-    grid.innerHTML = list
-      .map((project, idx) => {
-        const imgSrc = getProjectImageSrc(project);
-        const isVideo = project.filterKey === 'video';
-        const overlayIcon = isVideo
-          ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>'
-          : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>';
+    const renderDepthCard = (project) => {
+      const imgSrc = getProjectImageSrc(project);
+      return `
+        <div class="depth-card__media">
+          <img class="depth-carousel__img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(project.title)} preview" width="800" height="500" loading="lazy" draggable="false" />
+        </div>
+        <div class="depth-card__body">
+          <div class="depth-card__badges">
+            <span class="pill">${escapeHtml(project.category)}</span>
+            ${project.isSample ? '<span class="pill pill--sample">Sample Concept</span>' : ''}
+          </div>
+          <h3 class="depth-card__title">${escapeHtml(project.title)}</h3>
+          <p class="depth-card__desc">${escapeHtml(project.shortDescription)}</p>
+          <div class="depth-card__actions">
+            <button type="button" class="btn btn--ghost btn--sm" data-open-project="${escapeHtml(project.id)}">
+              View Details
+            </button>
+          </div>
+        </div>
+      `;
+    };
 
-        return `
-          <article class="glass-card spotlight-card tilt-card scroll-driven-card project-card" data-project-id="${escapeHtml(project.id)}" style="--i:${idx % 6}">
-            <div class="project-card__media">
-              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(project.title)} preview" width="800" height="500" loading="lazy" />
-              <div class="project-card__overlay" aria-hidden="true">
-                <span class="project-card__overlay-icon">${overlayIcon}</span>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <div class="project-card__badges">
-                <span class="pill">${escapeHtml(project.category)}</span>
-                ${project.isSample ? '<span class="pill pill--sample">Sample Concept</span>' : ''}
-              </div>
-              <h3 class="project-card__title">${escapeHtml(project.title)}</h3>
-              <p class="project-card__desc">${escapeHtml(project.shortDescription)}</p>
-              <div class="project-card__actions">
-                <button type="button" class="btn btn--ghost btn--sm" data-open-project="${escapeHtml(project.id)}">
-                  View Details
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
+    if (depthCarouselController) {
+      depthCarouselController.setItems(list);
+      return;
+    }
 
-    app.effects.initPointerCardEffects();
+    if (typeof app.mountDepthCarousel === 'function') {
+      const isNarrow = window.innerWidth < 768;
+      const isCoarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+      depthCarouselController = app.mountDepthCarousel(grid, {
+        items: list,
+        cardWidth: 320,
+        cardHeight: 410,
+        radius: 18,
+        tint: '#0A0B0F',
+        depth: 220,
+        spread: isNarrow ? 56 : 90,
+        tilt: 22,
+        tiltDirection: 'right',
+        perspective: 1400,
+        visibleCards: 4,
+        falloff: 0.2,
+        blur: isNarrow || isCoarse ? 0 : 5,
+        duration: 700,
+        autoplay: true,
+        autoplayDelay: 3500,
+        loop: true,
+        showControls: true,
+        showIndicators: true,
+        reduced: document.documentElement.dataset.reducedEffects === 'true',
+        renderCard: renderDepthCard,
+        onActiveClick: (project, _idx, triggerEl) => {
+          openProjectModal(project.id, triggerEl);
+        }
+      });
+    }
   }
 
   /**
@@ -377,19 +404,6 @@
         if (projectsSec) projectsSec.scrollIntoView({ behavior: 'smooth' });
       });
     });
-
-    const grid = document.getElementById('projects-grid');
-    if (grid) {
-      grid.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-open-project]');
-        const card = e.target.closest('[data-project-id]');
-        if (btn) {
-          openProjectModal(btn.dataset.openProject, btn);
-        } else if (card && e.target.closest('.project-card__media')) {
-          openProjectModal(card.dataset.projectId, card.querySelector('[data-open-project]'));
-        }
-      });
-    }
 
     const dialog = document.getElementById('project-modal');
     if (dialog) {
@@ -772,7 +786,7 @@
     });
 
     nameInput.addEventListener('input', () => {
-      config.brand.name = nameInput.value || 'Your Name';
+      config.brand.name = nameInput.value || 'AMILINENI YASWANTH';
       renderSiteContent();
       saveDraft();
     });
@@ -931,29 +945,52 @@
    * On-page "Reduce effects" and "Custom cursor" preference toggles.
    */
   function initPreferenceToggles() {
-    const reduceBtns = document.querySelectorAll('[data-toggle-reduce]');
+    const reduceControls = document.querySelectorAll('[data-toggle-reduce]');
     const applyReduced = (next) => {
       document.documentElement.dataset.reducedEffects = String(next);
-      reduceBtns.forEach((btn) => {
-        btn.setAttribute('aria-pressed', String(next));
+      reduceControls.forEach((ctrl) => {
+        if (ctrl.type === 'checkbox') {
+          ctrl.checked = !next;
+          ctrl.setAttribute(
+            'aria-label',
+            next ? 'Background animations off (turn on)' : 'Background animations on (turn off)'
+          );
+        } else {
+          ctrl.setAttribute('aria-pressed', String(next));
+        }
       });
       if (cursorController) cursorController.setEnabled(!next && config.features.cursor);
       if (particlesController) {
         particlesController.update({ paused: next });
       }
+      if (profileOrbitController) {
+        const baseOrbitOpacity = config.antigravity?.opacity ?? 0.92;
+        profileOrbitController.update({ opacity: next ? 0 : baseOrbitOpacity });
+      }
       specularControllers.forEach((ctrl) => ctrl.update({ autoAnimate: !next }));
       if (textLoopController) textLoopController.setPaused(next);
+      if (depthCarouselController) depthCarouselController.setReduced(next);
+      metallicLogoControllers.forEach((ctrl) => ctrl.setPaused(next));
       app.effects.initHeadlineFX(config.brand.name, config.brand.rotatingTitles, config.brand.title);
+    };
+
+    const setReduced = (next) => {
+      applyReduced(next);
+      showToast(next ? 'Background animations turned off.' : 'Background animations turned on.');
     };
 
     const toggleReduced = () => {
       const curr = document.documentElement.dataset.reducedEffects === 'true';
-      const next = !curr;
-      applyReduced(next);
-      showToast(next ? 'Visual effects reduced.' : 'Full visual effects restored.');
+      setReduced(!curr);
     };
 
-    reduceBtns.forEach((btn) => btn.addEventListener('click', toggleReduced));
+    reduceControls.forEach((ctrl) => {
+      if (ctrl.type === 'checkbox') {
+        ctrl.addEventListener('change', () => setReduced(!ctrl.checked));
+      } else {
+        ctrl.addEventListener('click', toggleReduced);
+      }
+    });
 
     return { toggleReduced };
   }
@@ -1008,18 +1045,39 @@
       };
     }
 
-    // Mount React Bits <Particles /> continuous WebGL2 background field (mobile-optimized density & DPR)
+    const isNarrow = window.innerWidth < 768;
+    const isCoarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    const lowPower = isNarrow || isCoarse;
+
+    // Mount React Bits <Particles /> continuous WebGL2 background field (adaptive density & DPR)
     const particlesHost = document.getElementById('bg-particles');
     if (particlesHost && typeof app.mountParticles === 'function' && config.features?.particles !== false) {
       const baseParticles = config.particles || {};
-      const isNarrow = window.innerWidth < 768;
       particlesController = app.mountParticles(particlesHost, {
         ...baseParticles,
-        particleCount: isNarrow
-          ? Math.max(90, Math.round((baseParticles.particleCount || 308) * 0.55))
+        particleCount: lowPower
+          ? Math.max(96, Math.round((baseParticles.particleCount || 308) * 0.42))
           : baseParticles.particleCount,
-        pixelRatio: isNarrow ? Math.min(window.devicePixelRatio || 1, 1.5) : baseParticles.pixelRatio,
+        pixelRatio: lowPower ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 1.6),
+        moveParticlesOnHover: isCoarse ? false : baseParticles.moveParticlesOnHover,
         paused: document.documentElement.dataset.reducedEffects === 'true'
+      });
+    }
+
+    // Mount React Bits <Antigravity /> exclusively in the orbit around the profile circle
+    const profileOrbitHost = document.getElementById('profile-antigravity');
+    const profileCircleEl = document.getElementById('hero-profile-circle');
+    const profileOrbitRingEl = profileCircleEl?.querySelector('.hero-circle__orbit') || null;
+    if (profileOrbitHost && typeof app.mountAntigravity === 'function' && config.features?.profileOrbit !== false) {
+      const baseOrbit = config.antigravity || {};
+      profileOrbitController = app.mountAntigravity(profileOrbitHost, {
+        ...baseOrbit,
+        anchorEl: profileCircleEl,
+        orbitEl: profileOrbitRingEl,
+        count: lowPower ? Math.round((baseOrbit.count || 780) * 0.48) : baseOrbit.count,
+        particleSize: isNarrow ? 1.45 : baseOrbit.particleSize,
+        maxDevicePixelRatio: lowPower ? 1.25 : 1.6,
+        opacity: document.documentElement.dataset.reducedEffects === 'true' ? 0 : (baseOrbit.opacity ?? 0.95)
       });
     }
 
@@ -1052,11 +1110,23 @@
       );
     }
 
-    // Mount React Bits <ScrambledText /> on the Hero "Web & UI/UX Designer" headline
+    // Mount React Bits <MetallicPaint /> thunderbolt logo icon
+    if (typeof app.mountMetallicPaint === 'function') {
+      const logoOpts = config.metallicLogo || {};
+      const reduced = document.documentElement.dataset.reducedEffects === 'true';
+      metallicLogoControllers = Array.from(document.querySelectorAll('[data-metallic-logo]')).map((el) =>
+        app.mountMetallicPaint(el, {
+          ...logoOpts,
+          paused: reduced
+        })
+      );
+    }
+
+    // Mount React Bits <ScrambledText /> on the Hero headline
     const heroTitleEl = document.getElementById('hero-rotating-title');
     if (heroTitleEl && typeof app.mountScrambledText === 'function') {
       scrambledTitleController = app.mountScrambledText(heroTitleEl, {
-        text: config.brand.title || 'Web & UI/UX Designer',
+        text: config.brand.title || 'VIDEO CUM PHOTO/BROCHURE EDITOR',
         effect: 'scramble',
         radius: 100,
         strength: 1,

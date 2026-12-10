@@ -26,7 +26,7 @@
     if (!rootEl) return { setText: () => {}, destroy: () => {} };
 
     const opts = {
-      text: rootEl.textContent.trim() || 'Web & UI/UX Designer',
+      text: rootEl.textContent.trim() || 'VIDEO CUM PHOTO/BROCHURE EDITOR',
       radius: 100,
       duration: 1.2,
       speed: 0.5,

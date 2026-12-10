@@ -386,7 +386,7 @@ void main() {
       const box = entry?.borderBoxSize?.[0];
       view.width = Math.max(1, box ? box.inlineSize : button.offsetWidth);
       view.height = Math.max(1, box ? box.blockSize : button.offsetHeight);
-      view.ratio = Math.min(window.devicePixelRatio || 1, 3);
+      view.ratio = Math.min(window.devicePixelRatio || 1, 1.75);
       canvas.width = Math.max(1, Math.round((view.width + PAD * 2) * view.ratio));
       canvas.height = Math.max(1, Math.round((view.height + PAD * 2) * view.ratio));
       if (state.ready) draw(s);

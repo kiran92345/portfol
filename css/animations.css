@@ -191,7 +191,14 @@
   }
 
   [data-reduced-effects="true"] .custom-cursor,
-  [data-reduced-effects="true"] .bg-particles {
+  [data-reduced-effects="true"] .bg-particles,
+  [data-reduced-effects="true"] .profile-antigravity {
     display: none !important;
+  }
+
+  [data-reduced-effects="true"] .depth-carousel__card,
+  [data-reduced-effects="true"] .depth-carousel__arrow,
+  [data-reduced-effects="true"] .depth-carousel__dot {
+    transition: none !important;
   }
 }

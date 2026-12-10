@@ -76,13 +76,13 @@
   function initHeadlineFX(fullName, titles, fallbackTitle) {
     const nameEl = document.getElementById('hero-name');
     if (nameEl) {
-      nameEl.textContent = fullName || 'Your Name';
+      nameEl.textContent = fullName || 'AMILINENI YASWANTH';
     }
 
     const subtitle = document.getElementById('hero-rotating-title');
     if (subtitle && !subtitle.classList.contains('scrambled-text')) {
-      subtitle.setAttribute('aria-label', fallbackTitle || 'Web & UI/UX Designer');
-      subtitle.textContent = fallbackTitle || 'Web & UI/UX Designer';
+      subtitle.setAttribute('aria-label', fallbackTitle || 'VIDEO CUM PHOTO/BROCHURE EDITOR');
+      subtitle.textContent = fallbackTitle || 'VIDEO CUM PHOTO/BROCHURE EDITOR';
     }
   }
 
@@ -170,10 +170,16 @@
       let rafPending = false;
       let targetX = 0;
       let targetY = 0;
+      let cachedRect = null;
+
+      btn.addEventListener('pointerenter', () => {
+        cachedRect = btn.getBoundingClientRect();
+      });
 
       btn.addEventListener('pointermove', (e) => {
         if (prefersReducedMotion()) return;
-        const rect = btn.getBoundingClientRect();
+        const rect = cachedRect || btn.getBoundingClientRect();
+        cachedRect = rect;
         const relX = (e.clientX - rect.left) / rect.width - 0.5;
         const relY = (e.clientY - rect.top) / rect.height - 0.5;
         targetX = Math.max(-8, Math.min(8, relX * 16));
@@ -188,6 +194,7 @@
       });
 
       btn.addEventListener('pointerleave', () => {
+        cachedRect = null;
         btn.style.transform = '';
       });
     });
@@ -337,6 +344,25 @@
     const timeline = document.getElementById('process-timeline');
     const timelineFill = document.getElementById('timeline-progress');
 
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    let timelineInView = false;
+    const updateScrollExtent = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+    const docResizeObs = new ResizeObserver(updateScrollExtent);
+    docResizeObs.observe(document.documentElement);
+    window.addEventListener('resize', updateScrollExtent, { passive: true });
+
+    if (timeline && timelineFill) {
+      const timelineObs = new IntersectionObserver(
+        (entries) => {
+          timelineInView = entries.some((entry) => entry.isIntersecting);
+        },
+        { rootMargin: '180px 0px' }
+      );
+      timelineObs.observe(timeline);
+    }
+
     let scrollRaf = false;
     const onScroll = () => {
       if (scrollRaf) return;
@@ -346,12 +372,11 @@
         const y = window.scrollY || window.pageYOffset;
         if (header) header.classList.toggle('is-scrolled', y > 40);
 
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         if (progressBar) {
           progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll))})`;
         }
 
-        if (timeline && timelineFill) {
+        if (timelineInView && timeline && timelineFill) {
           const rect = timeline.getBoundingClientRect();
           const vh = window.innerHeight;
           const pct = Math.min(1, Math.max(0, (vh * 0.72 - rect.top) / Math.max(1, rect.height)));

@@ -793,7 +793,7 @@ void main() {
     const resize = () => {
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const ratio = Math.min(settings.dpr || window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(settings.dpr || window.devicePixelRatio || 1, 1.6);
       view.width = width;
       view.height = height;
       canvas.width = Math.max(1, Math.round(width * ratio));
