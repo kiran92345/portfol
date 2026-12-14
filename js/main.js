@@ -1169,6 +1169,57 @@
     const prefs = initPreferenceToggles();
     const editApi = initEditMode();
 
+    // Register PWA Service Worker & handle native mobile/desktop "Install App" prompt
+    const installBtn = document.getElementById('footer-install-btn');
+    let deferredInstallPrompt = null;
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIosSafari =
+      /iphone|ipad|ipod/i.test(window.navigator.userAgent || '') &&
+      !/crios|fxios|edgios/i.test(window.navigator.userAgent || '');
+
+    if (
+      'serviceWorker' in navigator &&
+      (window.location.protocol === 'https:' ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1')
+    ) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    }
+
+    if (installBtn && !isStandalone) {
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        installBtn.hidden = false;
+      });
+
+      if (isIosSafari) {
+        installBtn.hidden = false;
+      }
+
+      installBtn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          if (outcome === 'accepted') {
+            installBtn.hidden = true;
+            showToast('App installed! Launch from your home screen.');
+          }
+          return;
+        }
+        if (isIosSafari) {
+          showToast('Tap Share in Safari, then choose "Add to Home Screen".');
+        }
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        installBtn.hidden = true;
+      });
+    }
+
     app.effects.initCommandPalette({
       jump: (hash) => {
         const el = document.querySelector(hash);
